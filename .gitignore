@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+
+# docker volumes & data
+volumes/
+data/
+storage/
+uploads/
+postgres/
+redis/
+weaviate/
+
+# logs & misc
+logs/
+*.log
+node_modules/
+.DS_Store

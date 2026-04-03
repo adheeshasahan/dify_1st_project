@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: dify-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - web
+      - api
+
+  web:
+    image: langgenius/dify-web:1.13.0
+    container_name: dify-web
+    env_file: .env
+    depends_on:
+      - api
+
+  api:
+    image: langgenius/dify-api:1.13.0
+    container_name: dify-api
+    env_file: .env
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:15-alpine
+    container_name: dify-db
+    environment:
+      POSTGRES_DB: dify
+      POSTGRES_USER: dify
+      POSTGRES_PASSWORD: change_me
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6-alpine
+    container_name: dify-redis
+
+volumes:
+  postgres_data:
